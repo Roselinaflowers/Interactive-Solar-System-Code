@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>النظام الشمسي التفاعلي</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header>
+      <p class="eyebrow">مشروع برمجي تعليمي</p>
+      <h1>النظام الشمسي التفاعلي</h1>
+      <p>استكشف حركة الكواكب حول الشمس، وتحكّم بسرعة الحركة.</p>
+    </header>
+
+    <section class="space" aria-label="نموذج متحرك للنظام الشمسي">
+      <div class="sun" title="الشمس"></div>
+      <div class="orbit orbit-mercury"><span class="planet mercury" title="عطارد"></span></div>
+      <div class="orbit orbit-venus"><span class="planet venus" title="الزهرة"></span></div>
+      <div class="orbit orbit-earth"><span class="planet earth" title="الأرض"></span></div>
+      <div class="orbit orbit-mars"><span class="planet mars" title="المريخ"></span></div>
+      <div class="orbit orbit-jupiter"><span class="planet jupiter" title="المشتري"></span></div>
+      <div class="orbit orbit-saturn"><span class="planet saturn" title="زحل"></span></div>
+    </section>
+
+    <section class="controls">
+      <button id="toggle">إيقاف الحركة</button>
+      <label for="speed">سرعة الحركة</label>
+      <input id="speed" type="range" min="0.4" max="2.5" step="0.1" value="1">
+      <output id="speedValue">1×</output>
+      <button id="reset" class="secondary">إعادة التشغيل</button>
+    </section>
+
+    <section class="legend">
+      <h2>الكواكب الظاهرة</h2>
+      <div><i class="dot mercury-dot"></i> عطارد <i class="dot venus-dot"></i> الزهرة <i class="dot earth-dot"></i> الأرض</div>
+      <div><i class="dot mars-dot"></i> المريخ <i class="dot jupiter-dot"></i> المشتري <i class="dot saturn-dot"></i> زحل</div>
+    </section>
+    <footer>نموذج تعليمي مبسّط — أحجام الكواكب والمسافات وسرعاتها ليست بمقياس فلكي حقيقي.</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

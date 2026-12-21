@@ -1,0 +1,62 @@
+* { box-sizing: border-box; }
+:root { color-scheme: dark; }
+body {
+  margin: 0; min-height: 100vh; font-family: Tahoma, Arial, sans-serif;
+  color: #f7f3ff; background: radial-gradient(circle at 50% 35%, #25204b 0, #100f25 48%, #080914 100%);
+  display: grid; place-items: center; padding: 24px;
+}
+.app { width: min(900px, 100%); text-align: center; }
+header h1 { margin: 6px 0 10px; font-size: clamp(26px, 5vw, 42px); }
+header p { color: #c9c4e2; line-height: 1.8; }
+.eyebrow { color: #e8c66a; font-weight: bold; letter-spacing: 1px; }
+.space {
+  position: relative; width: min(620px, 92vw); aspect-ratio: 1; margin: 28px auto;
+  border-radius: 50%; overflow: hidden;
+  background: radial-gradient(circle, rgba(255,255,255,.04) 1px, transparent 1.5px);
+  background-size: 28px 28px;
+}
+.sun {
+  position: absolute; width: 9%; aspect-ratio: 1; border-radius: 50%;
+  left: 50%; top: 50%; transform: translate(-50%, -50%);
+  background: radial-gradient(circle at 35% 35%, #fff5b0, #ffb52e 48%, #ed6b16 78%);
+  box-shadow: 0 0 25px 8px rgba(255,170,45,.55), 0 0 70px 20px rgba(255,128,28,.2);
+}
+.orbit {
+  position: absolute; left: 50%; top: 50%; border: 1px solid rgba(206,198,255,.25);
+  border-radius: 50%; transform: translate(-50%, -50%);
+  animation: orbit linear infinite;
+}
+.orbit span { position: absolute; left: 50%; top: 0; transform: translate(-50%, -50%); border-radius: 50%; }
+.orbit-mercury { width: 19%; height: 19%; animation-duration: 4s; }
+.orbit-venus { width: 29%; height: 29%; animation-duration: 7s; }
+.orbit-earth { width: 40%; height: 40%; animation-duration: 10s; }
+.orbit-mars { width: 51%; height: 51%; animation-duration: 15s; }
+.orbit-jupiter { width: 69%; height: 69%; animation-duration: 24s; }
+.orbit-saturn { width: 88%; height: 88%; animation-duration: 32s; }
+.planet { width: 9px; height: 9px; }
+.mercury { background: #aaa6a0; }
+.venus { background: #e8bd83; width: 12px; height: 12px; }
+.earth { background: #4aa8ff; width: 13px; height: 13px; box-shadow: 0 0 8px #4aa8ff; }
+.mars { background: #df6c4e; width: 11px; height: 11px; }
+.jupiter { background: #d7a77d; width: 19px; height: 19px; }
+.saturn { background: #e4d0a0; width: 16px; height: 16px; }
+.saturn::after { content:""; position:absolute; width:27px; height:8px; border:2px solid #c9b27c; border-radius:50%; left:50%; top:50%; transform:translate(-50%,-50%) rotate(-18deg); }
+.controls {
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px;
+  padding: 16px; border: 1px solid rgba(255,255,255,.12); border-radius: 16px;
+  background: rgba(255,255,255,.05);
+}
+button { border: 0; border-radius: 10px; padding: 11px 18px; background: #d7b65d; color: #171326; font-weight: bold; cursor: pointer; }
+button.secondary { background: #393452; color: #fff; }
+input { accent-color: #d7b65d; width: 130px; }
+output { min-width: 34px; color: #f3d98c; }
+.legend { color: #d7d2e9; line-height: 2; margin: 20px 0; }
+.legend h2 { font-size: 18px; color: #fff; }
+.dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin: 0 5px 0 2px; }
+.mercury-dot { background:#aaa6a0; } .venus-dot { background:#e8bd83; }
+.earth-dot { background:#4aa8ff; } .mars-dot { background:#df6c4e; }
+.jupiter-dot { background:#d7a77d; } .saturn-dot { background:#e4d0a0; }
+footer { color: #a9a3c5; font-size: 12px; line-height: 1.8; margin-top: 18px; }
+.paused .orbit { animation-play-state: paused; }
+@keyframes orbit { from { transform: translate(-50%, -50%) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(360deg); } }
+@media (max-width: 520px) { body { padding: 14px; } .controls { gap: 9px; } .controls label { width: 100%; } }
